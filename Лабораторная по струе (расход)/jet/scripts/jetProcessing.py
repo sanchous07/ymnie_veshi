@@ -2,30 +2,16 @@ import numpy as np
 import matplotlib.pyplot as plt
 import os
 
-dataPath = "C:/Users/sashe/ymnie_veshi/Лабораторная по струе (расход)/стартовый набор/Пример данных"
+dataPath = "C:/Users/sashe/ymnie_veshi/Лабораторная по струе (расход)"
 pressureCalibration = [
-    ("calibration/00 Pa.txt", 0),
-    ("calibration/45 Pa.txt", 45),   
+    ("00 Pa.txt", 0),
+    ("72 Pa.txt", 72),
+    ("55 Pa.txt", 55)   
 ]
-
-# Калибровка давления:
-# k = 0.045191 Па/отсчёт
-# b = -9405.933 Па
-
-# Калибровка перемещения:
-# 1 шаг = 3.600e-05 м
-# Сечение  0 мм: расход = 6.401 г/с
-# Сечение 10 мм: расход = 6.900 г/с
-# Сечение 20 мм: расход = 7.277 г/с
-# Сечение 30 мм: расход = 9.377 г/с
-# Сечение 40 мм: расход = 9.983 г/с
-# Сечение 50 мм: расход = 8.887 г/с
-# Сечение 60 мм: расход = 11.435 г/с
-# Сечение 70 мм: расход = 11.403 г/с
 
 calibrationSteps = 500  # калибровка перемещения: сколько шагов и перемещение
 calibrationDistanceMm = 18                                             # равное 18 мм (из примера)
-distances = [0, 10, 20, 30, 40, 50, 60, 70]  # расстояния сечений от сопла, мм
+distances = [0, 10, 20, 30, 40, 50, 60, 70, 80]  # расстояния сечений от сопла, мм
 rho = 1.2  # плотность воздуха, кг/м^3
 edgeCount = 5  # количество точек на каждом краю профиля для определения нуля
 
@@ -91,7 +77,7 @@ def calculate_distance_calibration(): # находим длину одного �
     fit_steps = np.linspace(0, calibrationSteps, 100)
 
     print("\nКалибровка перемещения:")
-    print("1 шаг = {:.3e} м".format(stepLength))
+    print("1 шаг = {:.3e} м\n".format(stepLength))
 
     plt.figure()
     plt.plot(steps, distance * 1000, "*", label="Измерения")
@@ -133,7 +119,6 @@ def calculate_velocity(filename, k, stepLength): #находим скорост�
     pressure_threshold = max(3 * abs(k) * np.std(edge_noise), 3)
     
     pressure[pressure < pressure_threshold] = 0  # пренебрегаем отрицительным и малым давлением
-
     
     velocity = np.sqrt(2 * pressure / rho) # уравнение бернулли
 
